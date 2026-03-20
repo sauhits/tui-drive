@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: go-tui-game
+    volumes:
+      # 手元のPCのカレントディレクトリを、コンテナ内の /app に同期
+      - .:/app
+    # ▼ ここがTUIゲーム開発における最重要ポイントです ▼
+    tty: true          # コンテナに仮想ターミナルを割り当てる
+    stdin_open: true   # 標準入力を開いたままにする（矢印キーなどの入力を受け付けるため）
+    # コンテナがすぐに終了しないように起動状態を維持する
+    command: tail -f /dev/null
